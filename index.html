@@ -4,364 +4,486 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hablemos con calma</title>
-<meta name="description" content="Algo que quiero explicarte bien, sin pelear.">
-<meta name="theme-color" content="#f7efe8">
+<meta name="description" content="Una cosa es lo que pasa. Otra es lo que me cuentas.">
+<meta name="theme-color" content="#fbf3ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7efe8; --surface:#fffaf6; --surface-2:#f1e4d9; --ink:#2b2220; --muted:#6f625c;
-  --accent:#c2496b; --accent-soft:#f6d9e1; --ok:#2f7d5b; --ok-soft:#d8efe4; --warn:#b5651d; --warn-soft:#f8e4cf;
-  --line:#e6d6ca; --bubble-me:#dcf3d6; --bubble-them:#ffffff; --shadow:0 10px 30px -15px rgba(80,40,30,.25);
+  --bg:#fbf3ee; --surface:#ffffff; --surface-2:#f6ebe4; --ink:#2a1f1d; --muted:#76665f;
+  --accent:#d0466c; --accent-2:#f08a5d; --accent-soft:#fbe0e7;
+  --ok:#22865c; --ok-soft:#dcf2e7; --warn:#c0641a; --warn-soft:#fde8d4;
+  --line:#ecdcd2; --chat-bg:#efe6dd; --bubble-me:#d7f5cd; --bubble-her:#ffffff;
+  --shadow:0 18px 40px -22px rgba(110,50,40,.35); --shadow-sm:0 6px 18px -10px rgba(110,50,40,.3);
+  --blob1:#ffc7d6; --blob2:#ffd9bf; --blob3:#f3d2ff;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#1b1617; --surface:#251e1f; --surface-2:#2f2627; --ink:#f3e9e4; --muted:#b5a7a1;
-    --accent:#ef7d9b; --accent-soft:#45262f; --ok:#6fd0a1; --ok-soft:#1f3a2e; --warn:#f0a868; --warn-soft:#41301f;
-    --line:#3a2f30; --bubble-me:#25463a; --bubble-them:#332a2b; --shadow:0 10px 30px -15px rgba(0,0,0,.6);
+    --bg:#171213; --surface:#221b1c; --surface-2:#2b2223; --ink:#f5ece8; --muted:#b9aaa4;
+    --accent:#ff7fa1; --accent-2:#ffab7a; --accent-soft:#3d2129;
+    --ok:#6fd8a6; --ok-soft:#18352a; --warn:#ffb070; --warn-soft:#3b2a1a;
+    --line:#382d2e; --chat-bg:#1d1819; --bubble-me:#1f4a39; --bubble-her:#2d2526;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.8); --shadow-sm:0 6px 18px -10px rgba(0,0,0,.7);
+    --blob1:#5a2134; --blob2:#4f2e1b; --blob3:#3b2450;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#1b1617; --surface:#251e1f; --surface-2:#2f2627; --ink:#f3e9e4; --muted:#b5a7a1;
-  --accent:#ef7d9b; --accent-soft:#45262f; --ok:#6fd0a1; --ok-soft:#1f3a2e; --warn:#f0a868; --warn-soft:#41301f;
-  --line:#3a2f30; --bubble-me:#25463a; --bubble-them:#332a2b; --shadow:0 10px 30px -15px rgba(0,0,0,.6);
+  --bg:#171213; --surface:#221b1c; --surface-2:#2b2223; --ink:#f5ece8; --muted:#b9aaa4;
+  --accent:#ff7fa1; --accent-2:#ffab7a; --accent-soft:#3d2129;
+  --ok:#6fd8a6; --ok-soft:#18352a; --warn:#ffb070; --warn-soft:#3b2a1a;
+  --line:#382d2e; --chat-bg:#1d1819; --bubble-me:#1f4a39; --bubble-her:#2d2526;
+  --shadow:0 18px 40px -22px rgba(0,0,0,.8); --shadow-sm:0 6px 18px -10px rgba(0,0,0,.7);
+  --blob1:#5a2134; --blob2:#4f2e1b; --blob3:#3b2450;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .5em;font-weight:700}
-h1{font-size:clamp(2.1rem,7vw,3.4rem);letter-spacing:-.02em}
-h2{font-size:clamp(1.55rem,4.6vw,2.1rem);letter-spacing:-.01em}
-h3{font-size:1.2rem;font-weight:500}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2.3rem,8vw,4.2rem);letter-spacing:-.025em;font-weight:800}
+h2{font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:-.015em}
+h3{font-size:1.15rem;font-weight:700}
 p{margin:0 0 1em}
 strong{font-weight:600}
+em.hl{font-style:normal;background:linear-gradient(transparent 60%,var(--accent-soft) 60%);padding:0 .1em}
 .muted{color:var(--muted)}
-section{padding:56px 0;border-top:1px solid var(--line)}
-.kicker{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.6em}
+.grad{background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* progress */
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:10;border-radius:0 4px 4px 0}
 
 /* hero */
-header.hero{padding:72px 0 56px;text-align:center}
-.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:0 auto 1.6em}
-.heart{font-size:2.4rem;display:block;margin-bottom:.3em}
-.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:.8em 1.4em;border-radius:999px;box-shadow:var(--shadow)}
-.btn:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{position:relative;padding:96px 0 64px;text-align:center;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;z-index:-1}
+.b1{width:360px;height:360px;background:var(--blob1);top:-80px;left:-90px}
+.b2{width:320px;height:320px;background:var(--blob2);top:60px;right:-110px}
+.b3{width:260px;height:260px;background:var(--blob3);bottom:-80px;left:30%}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);padding:.35em .9em;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--muted);box-shadow:var(--shadow-sm);margin-bottom:22px}
+.hero p.lead{font-size:clamp(1.05rem,2.6vw,1.22rem);color:var(--muted);max-width:32em;margin:0 auto 2em}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(100deg,var(--accent),var(--accent-2));color:#fff;text-decoration:none;font-weight:600;padding:.95em 1.6em;border-radius:999px;box-shadow:var(--shadow);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-/* index */
-nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:32px;text-align:left}
-nav.toc ol{margin:0;padding-left:1.2em}
-nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--line)}
-nav.toc li{margin:.25em 0}
+.toc{display:grid;grid-template-columns:1fr;gap:8px;margin:40px auto 0;max-width:640px;text-align:left}
+@media (min-width:560px){.toc{grid-template-columns:1fr 1fr}}
+.toc a{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500;transition:border-color .2s,transform .2s}
+.toc a:hover{border-color:var(--accent);transform:translateY(-1px)}
+.toc a span{display:grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
 
-/* big idea */
-.split{display:grid;gap:14px;grid-template-columns:1fr;margin:24px 0}
-@media (min-width:620px){.split{grid-template-columns:1fr 1fr}}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
-.box.ok{background:var(--ok-soft);border-color:transparent}
-.box.warn{background:var(--warn-soft);border-color:transparent}
-.box h3{margin-bottom:.3em}
-.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.2em .7em;border-radius:999px;margin-bottom:.6em}
-.tag.ok{background:var(--ok);color:var(--surface)}
-.tag.warn{background:var(--warn);color:var(--surface)}
-.quote{font-family:Fraunces,Georgia,serif;font-size:clamp(1.3rem,4vw,1.7rem);line-height:1.35;border-left:4px solid var(--accent);padding:.2em 0 .2em 1em;margin:28px 0}
+/* sections */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:8px}
+.sec-num{font-family:Fraunces,serif;font-weight:800;font-size:3.2rem;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--accent);opacity:.8;flex:none}
+.kicker{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.4em}
+
+/* diferencia */
+.versus{position:relative;display:grid;gap:16px;grid-template-columns:1fr;margin:28px 0}
+@media (min-width:640px){.versus{grid-template-columns:1fr 1fr;gap:28px}}
+.side{border-radius:24px;padding:26px 24px;box-shadow:var(--shadow)}
+.side.ok{background:var(--ok-soft)}
+.side.warn{background:var(--warn-soft)}
+.side .ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-size:1.6rem;margin-bottom:14px;background:var(--surface)}
+.side ul{margin:.4em 0 0;padding-left:1.1em}
+.side li{margin:.2em 0}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;padding:.28em .8em;border-radius:999px;margin-bottom:.7em;color:#fff}
+.pill.ok{background:var(--ok)} .pill.warn{background:var(--warn)}
+:root[data-theme="dark"] .pill{color:#171213}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill{color:#171213}}
+.vs{display:none}
+@media (min-width:640px){.vs{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-family:Fraunces,serif;font-weight:800;color:var(--accent);box-shadow:var(--shadow-sm)}}
+.quote{position:relative;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.3rem,4vw,1.8rem);line-height:1.35;text-align:center;padding:36px 20px;margin:36px 0;border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
+.quote:before{content:"“";position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:5rem;line-height:1;color:var(--accent);font-style:normal}
 
 /* examples */
-.example{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin:22px 0;box-shadow:var(--shadow)}
-.example .num{font-family:Fraunces,serif;color:var(--accent);font-size:.95rem;font-weight:700}
-.story{background:var(--surface-2);border-radius:14px;padding:14px 16px;margin:14px 0}
-.story ol{margin:.3em 0 0;padding-left:1.2em}
-.verdict{display:grid;gap:10px;grid-template-columns:1fr;margin:16px 0}
-@media (min-width:620px){.verdict{grid-template-columns:1fr 1fr}}
-.verdict div{border-radius:14px;padding:14px 16px}
+.example{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px 22px;box-shadow:var(--shadow)}
+@media (min-width:640px){.example{padding:36px}}
+.ex-title{font-size:clamp(1.5rem,4.6vw,2.1rem)}
+.steps{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border-radius:14px;padding:12px 14px}
+.steps li b{display:grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:.85rem}
+.verdict{display:grid;gap:12px;grid-template-columns:1fr;margin:20px 0}
+@media (min-width:640px){.verdict{grid-template-columns:1fr 1fr}}
+.verdict div{border-radius:16px;padding:16px 18px}
 .verdict .no{background:var(--ok-soft)}
 .verdict .yes{background:var(--warn-soft)}
-.verdict b{display:block;margin-bottom:.2em}
+.verdict b{display:block;margin-bottom:.2em;font-size:1.02rem}
 
-/* chats */
-.chats{display:grid;gap:14px;grid-template-columns:1fr;margin-top:16px}
-@media (min-width:620px){.chats{grid-template-columns:1fr 1fr}}
-.chat{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
-.chat .bar{padding:10px 14px;font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:8px}
-.chat.good .bar{background:var(--ok-soft);color:var(--ok)}
-.chat.bad .bar{background:var(--warn-soft);color:var(--warn)}
-.msgs{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.94rem}
-.msg{max-width:85%;padding:8px 12px;border-radius:14px;line-height:1.4}
-.msg small{display:block;font-size:.72rem;color:var(--muted);margin-top:2px;text-align:right}
-.msg.her{align-self:flex-start;background:var(--bubble-them);border-top-left-radius:4px;border:1px solid var(--line)}
+/* phones */
+.phones{display:grid;gap:18px;grid-template-columns:1fr;margin-top:20px}
+@media (min-width:680px){.phones{grid-template-columns:1fr 1fr}}
+.phone{border-radius:26px;overflow:hidden;background:var(--chat-bg);border:6px solid var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.phone .top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surface)}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:700;font-size:.9rem}
+.phone .top .who{font-weight:600;font-size:.92rem;line-height:1.2}
+.phone .top .who small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+.phone .label{margin-left:auto;font-size:.72rem;font-weight:700;padding:.25em .7em;border-radius:999px}
+.phone.good .label{background:var(--ok-soft);color:var(--ok)}
+.phone.bad .label{background:var(--warn-soft);color:var(--warn)}
+.msgs{padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:.93rem;flex:1}
+.msg{max-width:86%;padding:8px 12px 6px;border-radius:16px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg small{display:block;font-size:.7rem;color:var(--muted);margin-top:2px;text-align:right}
+.msg.her{align-self:flex-start;background:var(--bubble-her);border-top-left-radius:4px}
 .msg.me{align-self:flex-end;background:var(--bubble-me);border-top-right-radius:4px}
-.note{font-size:.82rem;color:var(--muted);text-align:center;font-style:italic;padding:2px 0}
-.result{padding:10px 14px;font-size:.88rem;border-top:1px solid var(--line)}
+.msg.sorry{outline:2px solid var(--accent);outline-offset:1px}
+.sys{align-self:center;font-size:.76rem;color:var(--muted);background:var(--surface);padding:.25em .8em;border-radius:999px;text-align:center}
+.result{padding:12px 16px;font-size:.88rem;background:var(--surface);border-top:1px solid var(--line)}
+.takeaway{margin-top:22px;padding:16px 18px;border-radius:16px;background:var(--accent-soft);font-weight:500}
 
 /* timeline */
-.timeline{position:relative;margin:16px 0 4px;padding-left:22px}
-.timeline:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl{position:relative;margin-bottom:12px}
-.tl:before{content:"";position:absolute;left:-21px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
-.tl.key:before{background:var(--accent);border-color:var(--accent)}
-.tl time{font-weight:600;font-variant-numeric:tabular-nums;margin-right:6px}
+.timeline{position:relative;margin:16px 0 6px;padding-left:24px}
+.timeline:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:currentColor;opacity:.2}
+.tl{position:relative;margin-bottom:12px;line-height:1.45}
+.tl:before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
+.tl.key:before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tl time{font-weight:700;font-variant-numeric:tabular-nums;margin-right:6px}
 
-/* lists */
-.cards{display:grid;gap:12px;grid-template-columns:1fr}
-@media (min-width:620px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.card .ico{font-size:1.4rem;display:block;margin-bottom:.2em}
+/* cards */
+.cards{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.cards.three{grid-template-columns:1fr}
+@media (min-width:760px){.cards.three{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow-sm);transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--surface-2);font-size:1.35rem;margin-bottom:10px}
 .card p{margin:0;color:var(--muted);font-size:.95rem}
-.card h3{margin:.1em 0 .25em;font-size:1.08rem}
-.not .card{background:transparent;border-style:dashed}
+.card h3{margin:.1em 0 .3em;font-size:1.06rem}
+.not .card{background:transparent;border-style:dashed;box-shadow:none}
+
+/* perdón */
+.sorry-sec{background:linear-gradient(160deg,var(--accent-soft),transparent 70%);border-radius:32px;padding:40px 20px;margin:0 -4px}
+@media (min-width:640px){.sorry-sec{padding:48px 40px}}
+.recipe{counter-reset:r;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.recipe li{counter-increment:r;position:relative;background:var(--surface);border-radius:18px;padding:16px 18px 16px 64px;box-shadow:var(--shadow-sm)}
+.recipe li:before{content:counter(r);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:700}
+.recipe li b{display:block}
+.recipe li span{color:var(--muted);font-size:.95rem}
+.nope{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.nope span{background:var(--surface);border:1px dashed var(--line);border-radius:999px;padding:.35em .9em;font-size:.9rem;text-decoration:line-through;text-decoration-color:var(--accent);color:var(--muted)}
 
 /* quiz */
 .quiz{display:flex;flex-direction:column;gap:12px}
-.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.q button{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;font-weight:500}
-.q button span.chev{transition:transform .2s;color:var(--accent);font-size:1.2rem}
-.q[aria-expanded="true"] span.chev{transform:rotate(45deg)}
-.q .a{display:none;padding:0 18px 16px;color:var(--muted)}
-.q[aria-expanded="true"] .a{display:block}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.q button{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;cursor:pointer;font-weight:600}
+.q button .chev{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:1.1rem;transition:transform .25s}
+.q.open .chev{transform:rotate(45deg)}
+.q .a{display:none;padding:0 20px 18px;color:var(--muted)}
+.q.open .a{display:block}
 .q .a strong{color:var(--ink)}
+.q .a .say{display:block;margin-top:8px;padding:10px 14px;border-radius:14px;background:var(--bubble-her);border:1px solid var(--line);color:var(--ink);font-size:.95rem}
 
-.pact{background:var(--accent-soft);border-radius:22px;padding:24px}
-.pact ul{margin:.4em 0 0;padding-left:1.2em}
-.pact li{margin:.35em 0}
+.pact{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px 24px;box-shadow:var(--shadow)}
+.pact ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.pact li{display:flex;gap:12px;align-items:flex-start}
+.pact li:before{content:"✓";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ok-soft);color:var(--ok);font-weight:700;font-size:.85rem;margin-top:2px}
 
-footer{padding:56px 0 80px;text-align:center;border-top:1px solid var(--line)}
-footer .sign{font-family:Fraunces,serif;font-size:1.5rem;margin-top:.4em}
+footer{padding:72px 0 96px;text-align:center}
+footer .sign{font-family:Fraunces,serif;font-size:2rem;font-weight:700;margin-top:.4em}
 
-.theme-toggle{position:fixed;top:12px;right:12px;z-index:5;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;width:42px;height:42px;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.q button span.chev{transition:none}}
+.theme-toggle{position:fixed;top:14px;right:14px;z-index:11;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-sm)}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card,.toc a,.q button .chev{transition:none}
+}
 </style>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <button class="theme-toggle" id="theme" aria-label="Cambiar entre modo claro y oscuro">◐</button>
 
-<header class="hero wrap">
-  <span class="heart" aria-hidden="true">💛</span>
-  <h1>No es desconfianza.<br>Es que quiero estar tranquilo contigo.</h1>
-  <p class="lead">Te hice esta página porque a veces, cuando lo hablamos en el momento, termino explicándome mal o suena a pelea. Aquí te lo cuento con calma y con ejemplos, para que veas exactamente lo que siento y lo que te pido.</p>
-  <a class="btn" href="#idea">Léelo cuando tengas un ratico →</a>
-  <nav class="toc" aria-label="Contenido">
-    <ol>
-      <li><a href="#idea">La idea en una frase</a></li>
-      <li><a href="#ej1">Ejemplo 1: la salida con amigas</a></li>
-      <li><a href="#ej2">Ejemplo 2: la hora de llegada</a></li>
-      <li><a href="#ej3">Ejemplo 3: el plan que cambia de lugar</a></li>
-      <li><a href="#porque">Por qué me afecta tanto</a></li>
-      <li><a href="#no">Lo que NO te estoy pidiendo</a></li>
-      <li><a href="#si">Lo que SÍ te pido</a></li>
-      <li><a href="#casos">¿Y qué hago si…?</a></li>
-      <li><a href="#pacto">Lo que yo me comprometo a hacer</a></li>
-    </ol>
-  </nav>
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <span class="chip">💛 Para ti · 5 min de lectura</span>
+    <h1>Una cosa es lo que pasa.<br><span class="grad">Otra es lo que me cuentas.</span></h1>
+    <p class="lead">Te hice esta página para explicarte con calma y con ejemplos una diferencia que para mí es muy importante, y que cuando lo hablamos en el momento no logro explicar bien.</p>
+    <a class="btn" href="#diferencia">Empezar a leer <span aria-hidden="true">↓</span></a>
+    <nav class="toc" aria-label="Contenido">
+      <a href="#diferencia"><span>1</span>La diferencia</a>
+      <a href="#ej1"><span>2</span>La salida con amigas</a>
+      <a href="#ej2"><span>3</span>La hora de llegada</a>
+      <a href="#ej3"><span>4</span>El plan que cambia de lugar</a>
+      <a href="#ej4"><span>5</span>“Hoy me quedo en la casa”</a>
+      <a href="#porque"><span>6</span>Por qué me afecta tanto</a>
+      <a href="#perdon"><span>7</span>Cuando pasa: el perdón</a>
+      <a href="#casos"><span>8</span>¿Y qué hago si…?</a>
+    </nav>
+  </div>
 </header>
 
 <main class="wrap">
 
-<section id="idea">
-  <span class="kicker">La idea en una frase</span>
-  <h2>El problema casi nunca es lo que pasa. Es que lo que me dices y lo que pasa no coincidan.</h2>
-  <p>Cuando hay un problema entre nosotros por un plan, en realidad son <strong>dos cosas distintas</strong> mezcladas. Y quiero separarlas, porque una no es tu culpa y la otra sí depende de ti:</p>
+<section id="diferencia">
+  <div class="sec-head reveal"><span class="sec-num">01</span><div><span class="kicker">La diferencia</span><h2>En cada situación hay dos cosas. Una no depende de ti. La otra sí.</h2></div></div>
 
-  <div class="split">
-    <div class="box ok">
-      <span class="tag ok">No depende de ti</span>
+  <div class="versus reveal">
+    <div class="side ok">
+      <div class="ico">🌦️</div>
+      <span class="pill ok">No depende de ti</span>
       <h3>Lo que pasa en el plan</h3>
-      <p>Que alguien invite a otra persona, que el Uber se demore, que la reunión se alargue, que cambien de sitio. Eso son cosas de la vida y muchas veces no las controlas. <strong>No te voy a culpar por eso.</strong></p>
+      <ul>
+        <li>Que alguien invite a otra persona.</li>
+        <li>Que el Uber se demore.</li>
+        <li>Que la reunión se alargue.</li>
+        <li>Que decidan cambiar de sitio.</li>
+      </ul>
+      <p style="margin:.8em 0 0">Eso pasa, y <strong>no te voy a culpar por eso.</strong></p>
     </div>
-    <div class="box warn">
-      <span class="tag warn">Sí depende de ti</span>
+    <div class="vs" aria-hidden="true">vs</div>
+    <div class="side warn">
+      <div class="ico">📱</div>
+      <span class="pill warn">Sí depende de ti</span>
       <h3>Lo que me cuentas de eso</h3>
-      <p>Si el plan que me dijiste ya no es el mismo, eres tú la que lo sabe. Yo no estoy ahí. <strong>La única forma de que yo me entere es que tú me avises.</strong> Eso sí está en tus manos.</p>
+      <ul>
+        <li>Lo que me dijiste que ibas a hacer.</li>
+        <li>Con quién me dijiste que ibas.</li>
+        <li>A qué hora me dijiste que volvías.</li>
+        <li>Avisarme cuando algo de eso cambia.</li>
+      </ul>
+      <p style="margin:.8em 0 0">Tú eres la que está ahí y sabe que cambió. <strong>Eso sí es tu responsabilidad.</strong></p>
     </div>
   </div>
 
-  <p class="quote">“No es tu culpa que el plan cambie. Pero si me dijiste una cosa y terminó siendo otra, la responsabilidad de contármelo es tuya.”</p>
+  <p class="quote reveal">No es tu culpa que el plan cambie. Pero si me dijiste una cosa y terminó siendo otra sin avisarme, eso sí es tu culpa.</p>
 
-  <p>Piénsalo así: yo armo en mi cabeza la imagen de tu noche con lo que tú me dices. Si me dices “voy con las niñas y vuelvo a las 11”, esa es la película que yo tengo. Si la película cambia y nadie me avisa, cuando me entero no siento que “pasó algo”, siento que <strong>me dijeron una cosa y era otra</strong>. Aunque no haya sido con mala intención.</p>
+  <p class="reveal">Piénsalo así: yo me hago la idea de tu noche con lo que tú me dices. Si me dices <em class="hl">“voy con las niñas y vuelvo a las 11”</em>, esa es la idea que yo tengo. Si eso cambia y no me avisas, cuando me entero lo que veo no es “pasó algo”, sino <strong>“me dijo una cosa y era otra”</strong>.</p>
 </section>
 
 <section id="ej1">
-  <span class="kicker">Ejemplo 1</span>
-  <div class="example">
-    <span class="num">La salida con amigas</span>
-    <h2>“Voy a salir con Laura y Sofi”</h2>
-    <div class="story">
-      <strong>Lo que pasa:</strong>
-      <ol>
-        <li>Me dices que vas a salir con tus amigas.</li>
-        <li>Laura llega con el novio.</li>
-        <li>El novio de Laura invita a un amigo suyo.</li>
-        <li>Ahora el plan es: tú, tus amigas, el novio de Laura y un man que yo no conozco.</li>
-      </ol>
-    </div>
-
+  <div class="example reveal">
+    <span class="kicker">Ejemplo 1 · La salida con amigas</span>
+    <h2 class="ex-title">“Voy a salir con Laura y Sofi”</h2>
+    <ol class="steps">
+      <li><b>1</b>Me dices que vas a salir con tus amigas.</li>
+      <li><b>2</b>Laura llega con el novio.</li>
+      <li><b>3</b>El novio de Laura invita a un amigo suyo.</li>
+      <li><b>4</b>Ahora el plan es: tú, tus amigas, el novio de Laura y un man que yo no conozco.</li>
+    </ol>
     <div class="verdict">
-      <div class="no"><b>✅ No es tu culpa…</b>que el novio de Laura haya invitado a su amigo. Tú no decides a quién invitan los demás, y no te voy a reclamar por eso.</div>
-      <div class="yes"><b>⚠️ Pero sí es tu responsabilidad…</b>contarme que el plan ya no es “con las niñas”. Porque eso fue lo que me dijiste, y ahora es otra cosa.</div>
+      <div class="no"><b>✅ No es tu culpa…</b>que el novio de Laura haya invitado a su amigo. Tú no decides a quién invitan los demás.</div>
+      <div class="yes"><b>⚠️ Pero sí es tu culpa…</b>no contarme que el plan ya no era “con las niñas”, porque eso fue lo que me dijiste y resultó siendo otra cosa.</div>
     </div>
-
-    <p>Mira cómo <strong>exactamente la misma situación</strong> se siente totalmente distinta según cómo me entero:</p>
-
-    <div class="chats">
-      <div class="chat good">
-        <div class="bar">😊 Versión A: me avisas</div>
+    <p>Mira cómo <strong>exactamente la misma situación</strong> termina distinto según cómo me entero:</p>
+    <div class="phones">
+      <div class="phone good">
+        <div class="top"><div class="avatar">💛</div><div class="who">Amor<small>en línea</small></div><span class="label">Versión A</span></div>
         <div class="msgs">
-          <div class="msg her">Amor, al final Laura trajo al novio y él invitó a un amigo 🙄 igual todo bien, estamos en el mismo sitio<small>9:40 p. m.</small></div>
+          <div class="sys">Me avisas en el momento</div>
+          <div class="msg her">Amor, al final Laura trajo al novio y él invitó a un amigo, se llama Andrés. Seguimos en el mismo sitio<small>9:40 p. m.</small></div>
           <div class="msg me">Listo amor, gracias por contarme 💛 disfruta<small>9:42 p. m.</small></div>
         </div>
-        <div class="result"><strong>Resultado:</strong> yo tranquilo, tú tranquila, nadie pelea. Me demostraste que no tienes nada que esconder.</div>
+        <div class="result"><strong>Resultado:</strong> yo sé lo que está pasando, no hay sorpresas y no hay pelea.</div>
       </div>
-      <div class="chat bad">
-        <div class="bar">😔 Versión B: me entero después</div>
+      <div class="phone bad">
+        <div class="top"><div class="avatar">💛</div><div class="who">Amor<small>últ. vez hace 2 h</small></div><span class="label">Versión B</span></div>
         <div class="msgs">
-          <div class="note">Al otro día veo una historia de Sofi…</div>
+          <div class="sys">Al otro día veo una historia de Sofi…</div>
           <div class="msg me">¿Y ese man quién es? ¿No era con las niñas?<small>10:15 a. m.</small></div>
           <div class="msg her">Ay, es el amigo del novio de Laura, yo ni lo invité<small>10:20 a. m.</small></div>
+          <div class="sys">Lo que tocaba decir 👇</div>
+          <div class="msg her sorry">Tienes razón, te dije que era con las niñas y no te avisé que cambió. Perdón, la próxima te cuento de una<small>10:21 a. m.</small></div>
         </div>
-        <div class="result"><strong>Resultado:</strong> aunque no hiciste nada malo, yo siento que me ocultaste algo. Y tú sientes que te estoy reclamando por algo que no fue tu culpa.</div>
+        <div class="result"><strong>Resultado:</strong> no hiciste nada malo en el plan, pero me dijiste una cosa y fue otra. Por eso toca el perdón.</div>
       </div>
     </div>
-    <p style="margin-top:16px">En las dos versiones <strong>pasó lo mismo</strong>. La única diferencia es un mensaje de 10 segundos. Ese mensaje es todo lo que te pido.</p>
+    <p class="takeaway">En las dos versiones <strong>pasó lo mismo</strong>. La diferencia es un mensaje de 10 segundos.</p>
   </div>
 </section>
 
 <section id="ej2">
-  <span class="kicker">Ejemplo 2</span>
-  <div class="example">
-    <span class="num">La hora de llegada</span>
-    <h2>“Vuelvo como a las 11”</h2>
-    <p>Puede que no llegues a las 11 por mil razones normales: la conversación estaba buena, el Uber no llegaba, a alguien lo tenían que dejar primero, se pusieron a comer algo. <strong>Ninguna de esas razones es mala.</strong> Lo que me pone mal no es la razón, es <strong>no saber nada</strong>.</p>
-
-    <div class="split">
-      <div class="box ok">
-        <span class="tag ok">Así sí</span>
+  <div class="example reveal">
+    <span class="kicker">Ejemplo 2 · La hora de llegada</span>
+    <h2 class="ex-title">“Vuelvo como a las 11”</h2>
+    <p>Puede que no llegues a las 11 por muchas razones normales: la conversación estaba buena, el Uber no llegaba, había que dejar a alguien primero. <strong>La razón casi nunca es el problema.</strong> El problema es que dijiste una hora y no fue esa hora.</p>
+    <div class="versus" style="margin:20px 0">
+      <div class="side ok">
+        <span class="pill ok">Así sí</span>
         <div class="timeline">
           <div class="tl"><time>8:00</time>“Vuelvo como a las 11”</div>
-          <div class="tl key"><time>10:40</time>“Amor, me voy a demorar más, llego tipo 12:30” 💬</div>
+          <div class="tl key"><time>10:40</time>“Amor, me voy a demorar, llego tipo 12:30” 💬</div>
           <div class="tl"><time>12:30</time>Llegas</div>
         </div>
-        <p style="margin:0">Llegaste hora y media tarde y <strong>no hay ningún problema</strong>. Yo ya sabía.</p>
+        <p style="margin:0">Llegaste hora y media después y <strong>no hay problema</strong>, porque avisaste antes.</p>
       </div>
-      <div class="box warn">
-        <span class="tag warn">Así no</span>
+      <div class="side warn">
+        <span class="pill warn">Así no</span>
         <div class="timeline">
           <div class="tl"><time>8:00</time>“Vuelvo como a las 11”</div>
           <div class="tl"><time>11:00</time>Nada…</div>
-          <div class="tl"><time>11:45</time>Te escribo. No respondes.</div>
+          <div class="tl"><time>11:45</time>Te escribo y no respondes.</div>
           <div class="tl key"><time>12:30</time>Llegas: “es que el Uber…”</div>
         </div>
-        <p style="margin:0">Misma hora de llegada, pero yo pasé hora y media <strong>imaginándome cosas y preocupado</strong>.</p>
+        <p style="margin:0">Misma hora de llegada, pero dijiste 11 y no avisaste. <strong>Aquí toca pedir perdón.</strong></p>
       </div>
     </div>
-
-    <p>Por eso, cuando no llegas a la hora que dijiste y no avisaste, <strong>el problema no es el Uber</strong>. El Uber explica por qué llegaste tarde, pero no explica por qué no me avisaste. Avisar <strong>antes de la hora que dijiste</strong> es lo que sí depende de ti.</p>
-    <p class="muted">Y si de verdad no pudiste (se te murió el celular, estabas sin señal), lo entiendo. Lo que te pido es que me avises <strong>siempre que se pueda</strong>, y que en esos casos me escribas apenas puedas.</p>
+    <p>El Uber explica <strong>por qué llegaste tarde</strong>, pero no explica <strong>por qué no avisaste</strong>. Por eso, aunque la demora no haya sido tu culpa, no haber llegado a la hora que dijiste sin avisar sí lo es.</p>
+    <p class="muted">La única excepción real es cuando de verdad no se podía (sin batería y sin a quién pedir un celular). Ahí lo entiendo, pero apenas puedas me escribes.</p>
   </div>
 </section>
 
 <section id="ej3">
-  <span class="kicker">Ejemplo 3</span>
-  <div class="example">
-    <span class="num">El plan que cambia de lugar</span>
-    <h2>“Vamos a comer algo por ahí”</h2>
-    <div class="story">
-      <strong>Lo que pasa:</strong> me dices que van a comer. Después de comer, alguien propone ir a tomarse algo, y terminan en una discoteca hasta tarde.
-    </div>
+  <div class="example reveal">
+    <span class="kicker">Ejemplo 3 · El plan que cambia de lugar</span>
+    <h2 class="ex-title">“Vamos a comer algo por ahí”</h2>
+    <ol class="steps">
+      <li><b>1</b>Me dices que van a comer.</li>
+      <li><b>2</b>Después de comer alguien propone ir a tomarse algo.</li>
+      <li><b>3</b>Terminan en una discoteca hasta tarde.</li>
+    </ol>
     <div class="verdict">
-      <div class="no"><b>✅ No está mal…</b>que el plan se haya alargado o que se hayan ido a bailar. Tienes derecho a disfrutar.</div>
-      <div class="yes"><b>⚠️ Lo que me duele…</b>es que yo crea que estás comiendo tranquila y en realidad estás en otro sitio y en otro plan, y yo no sepa.</div>
+      <div class="no"><b>✅ No es tu culpa…</b>que alguien haya propuesto seguir el plan, ni que se hayan ido a bailar.</div>
+      <div class="yes"><b>⚠️ Sí es tu culpa…</b>que yo crea que estás comiendo y en realidad estés en otro sitio y en otro plan sin que yo sepa.</div>
     </div>
-    <p>Un “amor, nos vinimos a X a bailar un rato” cambia todo. No te pido que me pidas permiso; te pido que <strong>no me dejes con una versión vieja del plan</strong>.</p>
+    <p class="takeaway">Un “amor, nos vinimos a tal sitio a bailar un rato” cambia todo. No te pido permiso: te pido que <strong>no me dejes con una versión vieja del plan</strong>.</p>
+  </div>
+</section>
+
+<section id="ej4">
+  <div class="example reveal">
+    <span class="kicker">Ejemplo 4 · El plan que aparece</span>
+    <h2 class="ex-title">“Hoy me quedo en la casa”</h2>
+    <ol class="steps">
+      <li><b>1</b>Me dices que hoy no sales, que te quedas descansando.</li>
+      <li><b>2</b>Te escribe una amiga y te invita a algo.</li>
+      <li><b>3</b>Sales, y yo sigo pensando que estás en tu casa.</li>
+    </ol>
+    <div class="verdict">
+      <div class="no"><b>✅ No es tu culpa…</b>que te hayan invitado de improviso. Y está bien que vayas.</div>
+      <div class="yes"><b>⚠️ Sí es tu culpa…</b>que me hayas dicho “me quedo en la casa” y no me hayas contado que al final saliste.</div>
+    </div>
+    <p class="takeaway">La regla es la misma en todos los ejemplos: <strong>si lo que me dijiste cambió, me avisas tú.</strong></p>
   </div>
 </section>
 
 <section id="porque">
-  <span class="kicker">Por qué me afecta tanto</span>
-  <h2>Cuando no sé, mi cabeza llena el vacío. Y casi nunca lo llena con lo bueno.</h2>
-  <p>No es que piense que eres mala persona ni que me estés haciendo algo. Es que cuando la información que tengo no coincide con la realidad, pasan tres cosas:</p>
-  <div class="cards">
+  <div class="sec-head reveal"><span class="sec-num">06</span><div><span class="kicker">Por qué me afecta tanto</span><h2>Cuando no sé, mi cabeza llena el vacío. Y casi nunca lo llena con lo bueno.</h2></div></div>
+  <p class="reveal">No es que piense que eres mala persona ni que me estés haciendo algo. Es que cuando lo que sé no coincide con lo que pasó, pasan estas cosas:</p>
+  <div class="cards reveal">
     <div class="card"><span class="ico">🧩</span><h3>Me siento por fuera</h3><p>Como si hubiera una parte de tu noche que no me corresponde saber.</p></div>
     <div class="card"><span class="ico">🌀</span><h3>Me pongo a imaginar</h3><p>Sin información, la mente se inventa la peor versión, aunque no sea la real.</p></div>
     <div class="card"><span class="ico">🔍</span><h3>Me cuesta creer la próxima vez</h3><p>No por lo que pasó, sino porque lo que me dijiste no fue lo que pasó.</p></div>
     <div class="card"><span class="ico">💔</span><h3>Peleamos por lo que no era</h3><p>Terminamos discutiendo por un detalle, cuando el tema real era la falta de un mensaje.</p></div>
   </div>
-  <p class="quote">La confianza no se rompe por las cosas que pasan. Se rompe cuando lo que se dice y lo que pasa dejan de coincidir.</p>
-  <p>Y al revés también funciona: <strong>cada vez que me cuentas algo antes de que yo pregunte, yo confío más en ti</strong>. Así es como se construye.</p>
 </section>
 
-<section id="no" class="not">
-  <span class="kicker">Para que quede claro</span>
-  <h2>Lo que NO te estoy pidiendo</h2>
-  <div class="cards">
-    <div class="card"><span class="ico">🚫</span><h3>No te pido permiso para salir</h3><p>Puedes salir con tus amigas cuando quieras. No eres mi hija.</p></div>
-    <div class="card"><span class="ico">🚫</span><h3>No te pido que controles a los demás</h3><p>Si alguien invita a otra persona, eso no es culpa tuya.</p></div>
-    <div class="card"><span class="ico">🚫</span><h3>No te pido reportes cada rato</h3><p>No necesito ubicación ni mensajes cada 15 minutos.</p></div>
-    <div class="card"><span class="ico">🚫</span><h3>No te pido que te vayas si cambia el plan</h3><p>Si llega más gente, no tienes que irte. Solo cuéntame.</p></div>
+<section id="perdon">
+  <div class="sorry-sec">
+    <div class="sec-head reveal"><span class="sec-num">07</span><div><span class="kicker">Cuando pasa</span><h2>Si me dijiste una cosa y fue otra, lo que corresponde es pedir perdón.</h2></div></div>
+    <p class="reveal">Aunque lo que cambió no haya sido tu culpa, <strong>no avisarme sí lo fue</strong>. Por eso, cuando pasa, lo justo es reconocerlo y pedir perdón, en vez de explicar por qué no fue tu culpa. Explicar está bien, pero primero va el perdón.</p>
+
+    <div class="phones reveal">
+      <div class="phone bad">
+        <div class="top"><div class="avatar">💛</div><div class="who">Amor<small>en línea</small></div><span class="label">Excusa</span></div>
+        <div class="msgs">
+          <div class="msg me">Me dijiste que llegabas a las 11 y son la 1<small>1:02 a. m.</small></div>
+          <div class="msg her">Pero es que no fue mi culpa, el Uber no llegaba y las niñas no se querían ir 🙄<small>1:05 a. m.</small></div>
+        </div>
+        <div class="result">Todo lo que dice puede ser cierto, pero no responde lo importante: <strong>dijiste 11 y no avisaste.</strong></div>
+      </div>
+      <div class="phone good">
+        <div class="top"><div class="avatar">💛</div><div class="who">Amor<small>en línea</small></div><span class="label">Perdón</span></div>
+        <div class="msgs">
+          <div class="msg me">Me dijiste que llegabas a las 11 y son la 1<small>1:02 a. m.</small></div>
+          <div class="msg her sorry">Tienes razón amor, te dije a las 11 y debí avisarte que me iba a demorar. Perdón. El Uber no llegaba, pero igual te tenía que escribir. La próxima te aviso antes 💛<small>1:04 a. m.</small></div>
+        </div>
+        <div class="result">Reconoce, pide perdón y <strong>después</strong> explica. Así se cierra el tema rápido.</div>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:36px">Un perdón de verdad tiene tres partes</h3>
+    <ol class="recipe reveal">
+      <li><b>Reconocer lo que pasó</b><span>“Te dije una cosa y fue otra, y no te avisé.”</span></li>
+      <li><b>Pedir perdón sin “pero”</b><span>“Perdón.” Sin “pero es que…” pegado. La explicación puede venir después.</span></li>
+      <li><b>Decir qué va a cambiar</b><span>“La próxima te escribo apenas cambie el plan.”</span></li>
+    </ol>
+    <p class="reveal"><strong>Lo que no funciona como perdón:</strong></p>
+    <div class="nope reveal">
+      <span>“Perdón si te molestó”</span>
+      <span>“Pero no fue mi culpa”</span>
+      <span>“Ay, tampoco es para tanto”</span>
+      <span>“Tú también lo haces”</span>
+      <span>Cambiar de tema</span>
+    </div>
   </div>
 </section>
 
 <section id="si">
-  <span class="kicker">Lo que sí</span>
-  <h2>Lo que SÍ te pido (son solo tres cosas)</h2>
-  <div class="cards">
-    <div class="card"><span class="ico">👥</span><h3>1. Si cambia el “con quién”, avísame</h3><p>“Al final vino X” o “se nos unió el grupo de Y”. Un mensaje y ya.</p></div>
-    <div class="card"><span class="ico">📍</span><h3>2. Si cambia el “dónde”, avísame</h3><p>“Nos vinimos para tal sitio.” Para que yo sepa dónde estás de verdad.</p></div>
-    <div class="card"><span class="ico">⏰</span><h3>3. Si cambia el “a qué hora”, avísame antes</h3><p>Antes de la hora que me dijiste, no cuando ya llegues.</p></div>
-    <div class="card"><span class="ico">💬</span><h3>Y una más, de bonus</h3><p>Que yo me entere por ti primero, no por una historia, una foto o un tercero.</p></div>
+  <div class="sec-head reveal"><span class="sec-num">✓</span><div><span class="kicker">En resumen</span><h2>Lo que te pido</h2></div></div>
+  <div class="cards reveal">
+    <div class="card"><span class="ico">👥</span><h3>Si cambia el “con quién”, avísame</h3><p>“Al final vino X, es amigo de Y.” Un mensaje y ya.</p></div>
+    <div class="card"><span class="ico">📍</span><h3>Si cambia el “dónde”, avísame</h3><p>“Nos vinimos para tal sitio.” Para que yo sepa dónde estás de verdad.</p></div>
+    <div class="card"><span class="ico">⏰</span><h3>Si cambia el “a qué hora”, avísame antes</h3><p>Antes de la hora que me dijiste, no cuando ya vayas llegando.</p></div>
+    <div class="card"><span class="ico">🙏</span><h3>Si no avisaste, pide perdón</h3><p>Primero el perdón, después la explicación.</p></div>
+  </div>
+  <h3 class="reveal" style="margin-top:36px">Y para que quede claro, lo que no te estoy pidiendo:</h3>
+  <div class="cards three not reveal">
+    <div class="card"><span class="ico">🚫</span><h3>Permiso para salir</h3><p>Puedes salir con tus amigas cuando quieras.</p></div>
+    <div class="card"><span class="ico">🚫</span><h3>Que controles a los demás</h3><p>Si alguien invita a otra persona, eso no es culpa tuya.</p></div>
+    <div class="card"><span class="ico">🚫</span><h3>Que te vayas si cambia el plan</h3><p>Si llega más gente, no tienes que irte. Solo cuéntame.</p></div>
   </div>
 </section>
 
 <section id="casos">
-  <span class="kicker">Casos prácticos</span>
-  <h2>¿Y qué hago si…?</h2>
-  <p class="muted">Toca cada pregunta para ver la respuesta.</p>
-  <div class="quiz">
-    <div class="q" aria-expanded="false"><button aria-controls="a1">…llega alguien que no esperaba al plan?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a1"><strong>Me escribes:</strong> “Amor, llegó X también”. No tienes que explicar nada más ni irte. Con eso yo estoy tranquilo.</div></div>
-    <div class="q" aria-expanded="false"><button aria-controls="a2">…me voy a demorar más de lo que dije?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a2"><strong>Avísame antes de la hora que dijiste</strong>, con una hora nueva aproximada: “llego tipo 1”. Si después se vuelve a correr, otro mensajito.</div></div>
-    <div class="q" aria-expanded="false"><button aria-controls="a3">…se me muere el celular?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a3">Pasa, y lo entiendo. Si puedes, escríbeme del celular de una amiga. Si no, <strong>apenas cargues o llegues, me cuentas</strong>. Eso no es lo mismo que no avisar porque se te olvidó.</div></div>
-    <div class="q" aria-expanded="false"><button aria-controls="a4">…se me olvida avisar porque estaba distraída?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a4">Nos pasa a todos. Lo mejor es <strong>reconocerlo sin excusas</strong>: “tienes razón, se me pasó avisarte, perdón”. Eso calma todo más rápido que explicar por qué no fue tu culpa.</div></div>
-    <div class="q" aria-expanded="false"><button aria-controls="a5">…pienso “no le cuento porque se va a poner bravo”?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a5">Cuéntame igual. <strong>Que me lo cuentes tú siempre va a ser mejor que enterarme por otro lado.</strong> Y si me pongo bravo cuando me avisas, me lo dices, porque eso me toca mejorarlo a mí (mira abajo).</div></div>
-    <div class="q" aria-expanded="false"><button aria-controls="a6">…el plan cambia, pero es algo mínimo?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a6">Usa esta prueba: <strong>si yo me enterara mañana por una foto, ¿me sorprendería?</strong> Si la respuesta es sí, vale la pena el mensaje.</div></div>
+  <div class="sec-head reveal"><span class="sec-num">08</span><div><span class="kicker">Casos prácticos</span><h2>¿Y qué hago si…?</h2></div></div>
+  <p class="muted reveal">Toca cada pregunta para ver la respuesta.</p>
+  <div class="quiz reveal">
+    <div class="q"><button aria-expanded="false" aria-controls="a1">…llega alguien que no esperaba al plan?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a1"><strong>Me escribes y me explicas:</strong> quién es, quién lo invitó y cómo sigue el plan. Por ejemplo:<span class="say">“Amor, llegó Andrés, es amigo del novio de Laura y él lo invitó. Seguimos aquí mismo, como a las 11 me voy.”</span></div></div>
+    <div class="q"><button aria-expanded="false" aria-controls="a2">…me voy a demorar más de lo que dije?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a2"><strong>Avísame antes de la hora que dijiste</strong>, con una hora nueva:<span class="say">“Amor, me voy a demorar, llego tipo 1.”</span>Si se vuelve a correr, otro mensaje.</div></div>
+    <div class="q"><button aria-expanded="false" aria-controls="a3">…se me muere el celular?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a3">Si puedes, escríbeme del celular de una amiga. Si de verdad no hay forma, <strong>apenas cargues o llegues, me cuentas</strong> lo que pasó.</div></div>
+    <div class="q"><button aria-expanded="false" aria-controls="a4">…se me olvida avisar porque estaba distraída?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a4">Ahí sí fue tu culpa, así que <strong>me pides perdón sin excusas</strong>:<span class="say">“Tienes razón, se me pasó avisarte. Perdón, no vuelve a pasar.”</span>Eso cierra el tema mucho más rápido que explicar por qué no fue tu culpa.</div></div>
+    <div class="q"><button aria-expanded="false" aria-controls="a5">…pienso “mejor no le cuento para que no se ponga bravo”?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a5">Cuéntame igual. <strong>Que me lo cuentes tú siempre va a ser mejor que enterarme por otro lado.</strong> Enterarme por otro lado es justo lo que convierte algo normal en un problema.</div></div>
+    <div class="q"><button aria-expanded="false" aria-controls="a6">…el cambio es algo mínimo?<span class="chev" aria-hidden="true">+</span></button><div class="a" id="a6">Usa esta prueba: <strong>si yo me enterara mañana por una foto, ¿me sorprendería?</strong> Si la respuesta es sí, vale la pena el mensaje.</div></div>
   </div>
 </section>
 
 <section id="pacto">
-  <span class="kicker">Esto va para los dos</span>
-  <div class="pact">
+  <div class="pact reveal">
+    <span class="kicker">Esto va para los dos</span>
     <h2>Lo que yo me comprometo a hacer</h2>
-    <p>No quiero que esto sea una lista de reglas solo para ti. Si te lo pido, yo también lo tengo que cumplir:</p>
     <ul>
-      <li><strong>Yo también te aviso</strong> cuando mis planes cambien: con quién, dónde y a qué hora.</li>
-      <li><strong>No me voy a poner bravo cuando me avises.</strong> Si me cuentas y te reclamo, te estoy enseñando a no contarme. Y eso es lo contrario de lo que quiero.</li>
-      <li><strong>No te voy a culpar por lo que hacen los demás</strong>, solo vamos a hablar de lo que nos contamos.</li>
-      <li><strong>Cuando lo hables conmigo, te voy a escuchar</strong> antes de sacar conclusiones.</li>
+      <li><span><strong>Yo también te aviso</strong> cuando mis planes cambien: con quién, dónde y a qué hora.</span></li>
+      <li><span><strong>Si yo fallo, yo también te pido perdón</strong>, sin excusas.</span></li>
+      <li><span><strong>No te voy a culpar por lo que hacen los demás</strong>, solo por lo que me dijiste y no fue.</span></li>
+      <li><span><strong>Cuando me pidas perdón, lo recibo</strong> y pasamos la página, sin sacarlo después en cada pelea.</span></li>
     </ul>
   </div>
 </section>
 
 </main>
 
-<footer class="wrap">
+<footer class="wrap reveal">
   <p class="muted">Gracias por leer hasta aquí. No te lo escribí para pelear, sino porque me importas y quiero que estemos bien.</p>
-  <p class="muted">Si algo de esto no te parece, también quiero escucharlo. Esto lo construimos entre los dos.</p>
-  <p class="sign">Te quiero 💛</p>
+  <p class="sign">Te quiero <span class="grad">💛</span></p>
 </footer>
 
 <script>
 document.querySelectorAll('.q button').forEach(function(b){
   b.addEventListener('click',function(){
-    var q=b.parentElement; var open=q.getAttribute('aria-expanded')==='true';
-    q.setAttribute('aria-expanded', String(!open)); b.setAttribute('aria-expanded', String(!open));
+    var q=b.parentElement, open=q.classList.toggle('open');
+    b.setAttribute('aria-expanded', String(open));
   });
-  b.setAttribute('aria-expanded','false');
 });
 (function(){
-  var root=document.documentElement, key='tema';
-  try{var t=localStorage.getItem(key); if(t) root.setAttribute('data-theme',t);}catch(e){}
+  var root=document.documentElement;
   document.getElementById('theme').addEventListener('click',function(){
     var cur=root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
     var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
-    try{localStorage.setItem(key,next);}catch(e){}
+    try{localStorage.setItem('tema',next);}catch(e){}
   });
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement.scrollHeight-innerHeight; bar.style.width=(h>0?scrollY/h*100:0)+'%';}
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else { els.forEach(function(el){el.classList.add('in')}); }
 })();
 </script>
 </body>
